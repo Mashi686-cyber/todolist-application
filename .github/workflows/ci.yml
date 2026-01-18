@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+      - 'feature/*'
+  pull_request:
+    branches:
+      - main
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Build project
+        run: npm run build
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Check HTML structure
+        run: |
+          if [ ! -f "src/index.html" ]; then
+            echo "Error: src/index.html not found"
+            exit 1
+          fi
+          echo "HTML file exists ✓"
+
+      - name: Check CSS file
+        run: |
+          if [ ! -f "src/styles/style.css" ]; then
+            echo "Error: src/styles/style.css not found"
+            exit 1
+          fi
+          echo "CSS file exists ✓"
+
+      - name: Check JavaScript file
+        run: |
+          if [ ! -f "src/scripts/app.js" ]; then
+            echo "Error: src/scripts/app.js not found"
+            exit 1
+          fi
+          echo "JavaScript file exists ✓"

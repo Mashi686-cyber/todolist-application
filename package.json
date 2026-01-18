@@ -1,0 +1,20 @@
+{
+  "name": "todo-devops-assignment",
+  "version": "1.0.0",
+  "description": "A responsive Todo List Web Application with DevOps CI/CD practices",
+  "main": "src/scripts/app.js",
+  "scripts": {
+    "start": "npx http-server src -p 8000 -o",
+    "lint": "echo \"No lint configured\"",
+    "build": "echo \"Static site build\"",
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "todo",
+    "devops",
+    "ci-cd",
+    "github-actions"
+  ],
+  "author": "",
+  "license": "MIT"
+}
